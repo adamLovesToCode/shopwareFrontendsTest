@@ -37,12 +37,17 @@ export default defineNuxtConfig({
        * More about this feature you can find here: https://frontends.shopware.com/getting-started/features/broadcasting.html
        */
       broadcasting: false,
+      shopware: {
+        endpoint: process.env.NUXT_PUBLIC_SHOPWARE_ENDPOINT || "http://shopware/store-api/",
+        accessToken: process.env.NUXT_PUBLIC_SHOPWARE_ACCESS_TOKEN || "SWSCBHFSNTVMAWNZDNFKSHLAYW",
+        devStorefrontUrl: process.env.NUXT_PUBLIC_SHOPWARE_DEV_STOREFRONT_URL || "",
+      },
     },
   },
   shopware: {
-    accessToken: "SWSCBHFSNTVMAWNZDNFKSHLAYW",
-    endpoint: "https://demo-frontends.shopware.store/store-api/",
-    devStorefrontUrl: "",
+    accessToken: process.env.NUXT_PUBLIC_SHOPWARE_ACCESS_TOKEN || "SWSCBHFSNTVMAWNZDNFKSHLAYW",
+    endpoint: process.env.NUXT_PUBLIC_SHOPWARE_ENDPOINT || "http://shopware/store-api/",
+    devStorefrontUrl: process.env.NUXT_PUBLIC_SHOPWARE_DEV_STOREFRONT_URL || "",
   },
   routeRules: {
     "/": {
