@@ -1,0 +1,39 @@
+services:
+  shopware:
+    image: dockware/shopware:latest
+    container_name: shopware_backend
+    ports:
+      - "8000:80"
+      - "3306:3306"
+    environment:
+      - XDEBUG_ENABLED=0
+    volumes:
+      - shopware_data:/var/www/html
+    networks:
+      - shopware_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: shopware_frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.nuxt
+    environment:
+      - NODE_ENV=development
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    depends_on:
+      - shopware
+    networks:
+      - shopware_network
+
+volumes:
+  shopware_data:
+
+networks:
+  shopware_network:
+    driver: bridge
